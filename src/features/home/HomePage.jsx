@@ -23,7 +23,7 @@ export default function HomePage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <PageHeader
           eyebrow={`${appConfig.name} · Dashboard`}
-          title="Good overview. Clear records."
+          title="Your financial overview."
           description="A snapshot of account activity and money movement for the LedgerBalance workspace."
         />
         <div className="flex flex-wrap items-center gap-3">
