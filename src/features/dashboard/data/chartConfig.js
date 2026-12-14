@@ -1,5 +1,5 @@
 export const chartRanges = [
-  { value: '3', label: 'Last 3 months' },
+  { value: '3', label: 'Previous 3 months' },
   { value: '6', label: 'Last 6 months' },
 ]
 
