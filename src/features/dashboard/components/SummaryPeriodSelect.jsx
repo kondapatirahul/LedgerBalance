@@ -1,7 +1,7 @@
 export default function SummaryPeriodSelect({ value, onChange }) {
   return (
     <label className="flex items-center gap-3 text-sm text-slate-400">
-      <span>Period</span>
+      <span>Summary period</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
