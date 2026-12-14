@@ -38,7 +38,7 @@ export default function MovementChart() {
   const linePoints = (key) => rows.map((row, index) => `${xFor(index)},${yFor(row[key])}`).join(' ')
 
   return (
-    <Card title="Money movement" description="Illustrative monthly activity · not connected to a live ledger">
+    <Card title="Money movement" description="Sample monthly activity · not connected to a live ledger">
       <ChartControls
         range={range}
         onRangeChange={setRange}
