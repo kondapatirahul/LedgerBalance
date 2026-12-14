@@ -3,7 +3,7 @@ export const dashboardMetrics = [
     label: 'Total balance',
     value: 248650.75,
     change: '+4.8%',
-    detail: 'Illustrative demo value',
+    detail: 'Illustrative sample value',
     tone: 'emerald',
   },
   {
