@@ -26,7 +26,7 @@ export default function MetricCard({ metric }) {
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge tone={isPositive ? 'success' : 'warning'}>
-          <span className="inline-flex items-center gap-1"><TrendIcon size={12} />{metric.change}</span>
+          <span className="inline-flex items-center gap-1"><TrendIcon size={12} aria-hidden="true" />{metric.change}</span>
         </Badge>
         <span className="text-xs text-slate-500">{metric.detail}</span>
       </div>
