@@ -65,7 +65,7 @@ export default function MovementChart() {
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           role="img"
-          aria-label={`Illustrative money movement chart for the last ${range} months. Money in total ${summary.incoming} thousand rupees and money out total ${summary.outgoing} thousand rupees.`}
+          aria-label={`Sample money movement chart for the last ${range} months. Money in total ${summary.incoming} thousand rupees and money out total ${summary.outgoing} thousand rupees.`}
           className="h-auto w-full"
         >
           {[0, 1, 2, 3].map((step) => {
