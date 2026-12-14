@@ -12,7 +12,7 @@ export default function DashboardDataNotice() {
   return (
     <Card
       title="Data and integrity notice"
-      description="Read this before interpreting the dashboard figures"
+      description="Understand these figures before reviewing the dashboard"
       action={<Badge tone="warning">Demo environment</Badge>}
     >
       <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4">
