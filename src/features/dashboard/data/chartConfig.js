@@ -4,7 +4,7 @@ export const chartRanges = [
 ]
 
 export const chartSeries = {
-  incoming: { label: 'Money in', color: '#34d399' },
+  incoming: { label: 'Incoming money', color: '#34d399' },
   outgoing: { label: 'Money out', color: '#38bdf8' },
 }
 
