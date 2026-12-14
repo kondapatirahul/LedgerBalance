@@ -22,7 +22,7 @@ export default function ChartControls({ range, onRangeChange, visibleSeries, onS
       </div>
 
       <label className="flex items-center gap-2 text-xs text-slate-400">
-        <span>Period</span>
+        <span>Time period</span>
         <select
           value={range}
           onChange={(event) => onRangeChange(event.target.value)}
