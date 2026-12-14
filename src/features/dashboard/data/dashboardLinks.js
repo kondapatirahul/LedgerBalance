@@ -8,7 +8,7 @@ export const dashboardLinks = [
   },
   {
     title: 'View transactions',
-    description: 'Deposits, withdrawals and transfers will be managed here.',
+    description: 'Manage deposits, withdrawals and transfers here.',
     to: '/transactions',
     label: 'Open transactions',
     icon: 'arrows',
