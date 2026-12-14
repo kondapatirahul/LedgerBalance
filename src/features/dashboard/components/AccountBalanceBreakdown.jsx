@@ -24,7 +24,7 @@ export default function AccountBalanceBreakdown() {
               aria-label={`${account.name} share of sample balance`}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={account.share}
+              aria-valuenow={Math.round(account.share)}
             >
               <div className={`h-full rounded-full ${account.tone}`} style={{ width: `${account.share}%` }} />
             </div>
