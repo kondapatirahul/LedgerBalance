@@ -15,7 +15,7 @@ export default function DashboardDataNotice() {
       description="Understand these figures before reviewing the dashboard"
       action={<Badge tone="warning">Demo environment</Badge>}
     >
-      <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4">
+      <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4" role="note" aria-label="Dashboard data integrity notice">
         <ShieldAlert className="mt-0.5 shrink-0 text-amber-300" size={19} aria-hidden="true" />
         <div>
           <p className="font-medium text-slate-200">No actual money movement occurs</p>
