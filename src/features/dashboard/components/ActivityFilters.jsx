@@ -24,7 +24,7 @@ export default function ActivityFilters({
           type="search"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Search name or reference"
+          placeholder="Search by name or reference"
         />
       </label>
 
