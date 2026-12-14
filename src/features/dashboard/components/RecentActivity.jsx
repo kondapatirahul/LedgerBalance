@@ -50,7 +50,7 @@ export default function RecentActivity() {
   return (
     <Card
       title="Recent activity"
-      description="Search and filter illustrative transaction rows"
+      description="Search and filter sample transaction activity"
       action={<Badge tone="warning">Demo records</Badge>}
       contentClassName="space-y-4"
     >
