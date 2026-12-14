@@ -17,7 +17,7 @@ export const dashboardMetrics = [
     label: 'Money out',
     value: 32750,
     change: '-1.3%',
-    detail: 'Illustrative demo value',
+    detail: 'Illustrative outgoing value',
     tone: 'violet',
   },
 ]
