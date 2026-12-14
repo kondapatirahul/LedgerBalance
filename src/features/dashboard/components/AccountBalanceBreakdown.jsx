@@ -4,7 +4,7 @@ import { accountBalanceBreakdown } from '../data/summaryData.js'
 
 export default function AccountBalanceBreakdown() {
   return (
-    <Card title="Balance by account" description="Illustrative allocation across demo accounts">
+    <Card title="Balance by account" description="Sample balance allocation across demo accounts">
       <div className="space-y-5">
         {accountBalanceBreakdown.map((account) => (
           <div key={account.id}>
