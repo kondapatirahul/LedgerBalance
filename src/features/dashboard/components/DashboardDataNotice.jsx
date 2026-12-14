@@ -26,7 +26,7 @@ export default function DashboardDataNotice() {
         </div>
       </div>
 
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 space-y-3" aria-label="Dashboard data facts">
         {dataFacts.map((fact) => (
           <li key={fact} className="flex items-start gap-2 text-sm leading-6 text-slate-400">
             <Info size={15} className="mt-1 shrink-0 text-slate-500" aria-hidden="true" />
