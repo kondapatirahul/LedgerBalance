@@ -4,7 +4,7 @@ export const summaryPeriods = {
   month: {
     label: 'This month',
     metrics: [
-      { label: 'Total balance', value: 248650.75, change: '+4.8%', detail: 'Sample workspace balance', tone: 'emerald' },
+      { label: 'Total balance', value: 248650.75, change: '+4.8%', detail: 'Sample balance across the workspace', tone: 'emerald' },
       { label: 'Money in', value: 68400, change: '+2.1%', detail: 'Sample monthly inflows', tone: 'sky' },
       { label: 'Money out', value: 32750, change: '-1.3%', detail: 'Sample monthly outflows', tone: 'violet' },
     ],
