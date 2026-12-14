@@ -18,7 +18,7 @@ export default function ActivityFilters({
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(130px,1fr))_auto]">
       <label className="relative block">
         <span className="sr-only">Search activity</span>
-        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={16} aria-hidden="true" />
         <input
           className={`${fieldClass} pl-9`}
           type="search"
