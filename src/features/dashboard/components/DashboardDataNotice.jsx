@@ -18,7 +18,7 @@ export default function DashboardDataNotice() {
       <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4">
         <ShieldAlert className="mt-0.5 shrink-0 text-amber-300" size={19} aria-hidden="true" />
         <div>
-          <p className="font-medium text-slate-200">No real money is being moved</p>
+          <p className="font-medium text-slate-200">No actual money movement occurs</p>
           <p className="mt-1 text-sm leading-6 text-slate-400">
             This dashboard is a frontend demonstration. Its figures must not be treated as
             account balances, transaction confirmations, or evidence of ledger integrity.
