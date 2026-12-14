@@ -21,7 +21,7 @@ export default function MetricCard({ metric }) {
           <p className="mt-3 text-2xl font-bold tracking-tight text-white">{formatMoney(metric.value)}</p>
         </div>
         <div className={`grid h-10 w-10 place-items-center rounded-xl ${tones[metric.tone] ?? tones.emerald}`}>
-          <Wallet size={19} aria-hidden="true" />
+          <Wallet size={19} aria-hidden="true" focusable="false" />
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
