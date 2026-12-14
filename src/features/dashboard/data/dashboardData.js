@@ -10,7 +10,7 @@ export const dashboardMetrics = [
     label: 'Money in',
     value: 68400,
     change: '+2.1%',
-    detail: 'Illustrative demo value',
+    detail: 'Illustrative incoming value',
     tone: 'sky',
   },
   {
