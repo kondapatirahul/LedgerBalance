@@ -3,7 +3,7 @@ import { chartRanges, chartSeries } from '../data/chartConfig.js'
 export default function ChartControls({ range, onRangeChange, visibleSeries, onSeriesChange }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap items-center gap-2" aria-label="Chart series visibility">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Chart series visibility">
         {Object.entries(chartSeries).map(([key, series]) => {
           const active = visibleSeries[key]
           return (
