@@ -15,7 +15,7 @@ export const dashboardLinks = [
   },
   {
     title: 'Read statements',
-    description: 'Account statements and running balances will be available here.',
+    description: 'Review account statements and running balances here.',
     to: '/statements',
     label: 'Open statements',
     icon: 'file',
