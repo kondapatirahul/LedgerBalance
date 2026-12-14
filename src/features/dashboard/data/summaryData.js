@@ -20,7 +20,7 @@ export const summaryPeriods = {
   year: {
     label: 'This year',
     metrics: [
-      { label: 'Total balance', value: 248650.75, change: '+11.7%', detail: 'Sample workspace balance', tone: 'emerald' },
+      { label: 'Total balance', value: 248650.75, change: '+11.7%', detail: 'Sample annual workspace balance', tone: 'emerald' },
       { label: 'Money in', value: 684500, change: '+12.9%', detail: 'Sample yearly inflows', tone: 'sky' },
       { label: 'Money out', value: 435850, change: '+7.2%', detail: 'Sample yearly outflows', tone: 'violet' },
     ],
