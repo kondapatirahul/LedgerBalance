@@ -18,7 +18,7 @@ export default function MetricCard({ metric }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-slate-400">{metric.label}</p>
-          <p className="mt-3 text-2xl font-bold tracking-tight text-white">{formatMoney(metric.value)}</p>
+          <p className="mt-3 text-2xl font-bold tracking-tight text-white" aria-label={`${metric.label}: ${formatMoney(metric.value)}`}>{formatMoney(metric.value)}</p>
         </div>
         <div className={`grid h-10 w-10 place-items-center rounded-xl ${tones[metric.tone] ?? tones.emerald}`}>
           <Wallet size={19} aria-hidden="true" focusable="false" />
