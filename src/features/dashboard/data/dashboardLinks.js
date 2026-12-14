@@ -1,7 +1,7 @@
 export const dashboardLinks = [
   {
     title: 'Review accounts',
-    description: 'Account balances and account details will appear here.',
+    description: 'Account balances and details will be available here.',
     to: '/accounts',
     label: 'Open accounts',
     icon: 'wallet',
