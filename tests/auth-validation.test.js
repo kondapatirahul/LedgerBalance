@@ -63,6 +63,7 @@ test('registration requires terms acceptance', () => {
 
 test('password rules enforce all four requirements', () => {
   assert.deepEqual(passwordRules.filter(rule => !rule.test('Password1')), [])
-  assert.deepEqual(passwordRules.filter(rule => !rule.test('123')), passwordRules)
+  assert.deepEqual(passwordRules.filter(rule => !rule.test('123')).map(rule => rule.id), ['length', 'uppercase', 'lowercase'])
 })
+
 
