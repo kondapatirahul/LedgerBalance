@@ -1,3 +1,4 @@
+import LocalOverview from '../ledger/LocalOverview.jsx'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
@@ -32,6 +33,7 @@ export default function HomePage() {
         </div>
       </div>
 
+      <LocalOverview />
       <section aria-label={`${selectedSummary.label} financial summary`} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {selectedSummary.metrics.map((metric) => <MetricCard key={metric.label} metric={metric} />)}
       </section>
