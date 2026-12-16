@@ -1,3 +1,6 @@
+import AccountActivity from './AccountActivity.jsx'
+import {activityIndex} from './activityIndex.js'
+import {balanceIndex} from './balanceIndex.js'
 import AccountBreakdown from './AccountBreakdown.jsx'
 import BackupPanel from './BackupPanel.jsx'
 import AccountActions from './AccountActions.jsx'
@@ -5,10 +8,12 @@ import { useState } from 'react'
 import PageHeader from '../../shared/components/PageHeader.jsx'
 import Card from '../../shared/components/Card.jsx'
 import { useLedger } from './useLedger.js'
-import { createAccount, accountBalance } from './accounts.js'
+import { createAccount } from './accounts.js'
 import { displayAmount } from './money.js'
 export default function AccountsPage() {
   const { state, error, apply } = useLedger()
+  const activity=activityIndex(state?.entries??[])
+  const balances=balanceIndex(state?.entries??[])
   const [name, setName] = useState('')
   const [type, setType] = useState('bank')
   function submit(event) {
@@ -24,7 +29,7 @@ export default function AccountsPage() {
       <button>Create account</button>
     </form></Card><Card title="Your sandbox accounts">
       {!state.accounts.length && <p>No accounts created yet.</p>}
-      <div className="grid gap-4 sm:grid-cols-2">{state.accounts.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><h3>{account.name}</h3><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(accountBalance(state, account.id))}</p><AccountActions account={account} apply={apply} /></article>)}</div>
+      <div className="grid gap-4 sm:grid-cols-2">{state.accounts.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><h3>{account.name}</h3><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(balances.get(account.id)??0)}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
     </Card><Card title="Account breakdown"><AccountBreakdown state={state}/></Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
   </div>
 }
