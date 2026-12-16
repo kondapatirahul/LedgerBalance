@@ -10,6 +10,7 @@ export function utcRange(period, now = new Date()) {
     return {from:start.toISOString().slice(0,10),to:last.toISOString().slice(0,10)}
   }
   if (period==='month') start.setUTCDate(1)
+  else if (period==='year') { start.setUTCMonth(0,1) }
   else if (period==='week') start.setUTCDate(start.getUTCDate()-6)
   else throw new Error('Unknown date range.')
   return {from:start.toISOString().slice(0,10),to:end}
