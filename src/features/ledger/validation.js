@@ -15,8 +15,11 @@ export function validateLedger(state) {
     const group=groups.get(e.movementId)??[];group.push(e);groups.set(e.movementId,group)
     const balance=addAmount(balances.get(e.accountId)??0,e.delta);if(balance<0) throw new Error('Negative historical balance.');balances.set(e.accountId,balance)
   }
+  const eventMap=new Map(events.map(e=>[e.id,e]))
   for (const group of groups.values()) {
     const [a,b]=group
+    const event=eventMap.get(a.movementId)
+    if(event.action!==`movement.${a.kind}` || Date.parse(event.at)!==Date.parse(a.at) || group.some(e=>Date.parse(e.at)!==Date.parse(a.at)||e.note!==a.note)) throw new Error('Inconsistent movement metadata.')
     if (a.kind==='transfer') {if(group.length!==2||b.kind!=='transfer'||a.accountId===b.accountId||addAmount(a.delta,b.delta)!==0) throw new Error('Unbalanced transfer.')}
     else if(group.length!==1||(a.kind==='deposit'?a.delta<=0:a.delta>=0)) throw new Error('Invalid movement direction.')
   }
