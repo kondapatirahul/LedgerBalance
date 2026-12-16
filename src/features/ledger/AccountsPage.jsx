@@ -1,3 +1,4 @@
+import AccountBreakdown from './AccountBreakdown.jsx'
 import BackupPanel from './BackupPanel.jsx'
 import AccountActions from './AccountActions.jsx'
 import { useState } from 'react'
@@ -24,6 +25,6 @@ export default function AccountsPage() {
     </form></Card><Card title="Your sandbox accounts">
       {!state.accounts.length && <p>No accounts created yet.</p>}
       <div className="grid gap-4 sm:grid-cols-2">{state.accounts.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><h3>{account.name}</h3><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(accountBalance(state, account.id))}</p><AccountActions account={account} apply={apply} /></article>)}</div>
-    </Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
+    </Card><Card title="Account breakdown"><AccountBreakdown state={state}/></Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
   </div>
 }
