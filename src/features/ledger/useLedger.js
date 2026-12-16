@@ -22,7 +22,7 @@ export function useLedger() {
       setSnapshot({ state, error: '' })
       return true
     } catch (error) {
-      setSnapshot(previous => ({ ...previous, error: error.message }))
+      setSnapshot(previous => ({ ...previous, error: error instanceof Error ? error.message : 'Local operation failed.' }))
       return false
     }
   }
