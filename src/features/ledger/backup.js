@@ -1,7 +1,12 @@
 import { validateLedger } from './validation.js'
-export function encodeBackup(state) { return JSON.stringify(validateLedger(state),null,2) }
+const MAX_BYTES=5_000_000
+function checkSize(text) {
+  if(typeof text!=='string'||new TextEncoder().encode(text).length>MAX_BYTES) throw new Error('Backup exceeds the supported size.')
+  return text
+}
+export function encodeBackup(state) { return checkSize(JSON.stringify(validateLedger(state),null,2)) }
 export function decodeBackup(text) {
-  if(typeof text!=='string'||text.length>5_000_000) throw new Error('Backup exceeds the supported size.')
+  checkSize(text)
   let state
   try {state=JSON.parse(text)} catch {throw new Error('Backup is not valid JSON.')}
   return validateLedger(state)
