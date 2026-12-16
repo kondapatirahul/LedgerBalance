@@ -1,0 +1,27 @@
+import { useState } from 'react'
+import PageHeader from '../../shared/components/PageHeader.jsx'
+import Card from '../../shared/components/Card.jsx'
+import { useLedger } from './useLedger.js'
+import { createAccount, accountBalance } from './accounts.js'
+import { displayAmount } from './money.js'
+export default function AccountsPage() {
+  const { state, error, apply } = useLedger()
+  const [name, setName] = useState('')
+  const [type, setType] = useState('bank')
+  function submit(event) {
+    event.preventDefault()
+    if (apply(current => createAccount(current, { name, type }, crypto.randomUUID(), new Date().toISOString()))) setName('')
+  }
+  return <div className="space-y-6">
+    <PageHeader eyebrow="Local sandbox" title="Accounts" description="Create fictional INR accounts stored on this browser. Do not enter real financial information." />
+    {error && <p role="alert" className="text-rose-300">{error}</p>}
+    {state && <><Card title="New account"><form onSubmit={submit} className="ledger-form">
+      <label>Account name<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label>
+      <label>Account type<select value={type} onChange={e => setType(e.target.value)}><option value="bank">Bank</option><option value="cash">Cash</option><option value="savings">Savings</option></select></label>
+      <button>Create account</button>
+    </form></Card><Card title="Your sandbox accounts">
+      {!state.accounts.length && <p>No accounts created yet.</p>}
+      <div className="grid gap-4 sm:grid-cols-2">{state.accounts.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><h3>{account.name}</h3><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(accountBalance(state, account.id))}</p></article>)}</div>
+    </Card></>}
+  </div>
+}
