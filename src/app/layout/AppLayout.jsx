@@ -12,7 +12,7 @@ export default function AppLayout() {
           <Outlet />
         </main>
         <footer className="border-t border-slate-900 px-4 py-4 text-center text-[11px] text-slate-600 sm:px-6 lg:px-8">
-          LedgerBalance · Development preview · Financial actions are not enabled
+          LedgerBalance · Local sandbox · No actual financial actions
         </footer>
       </div>
     </div>

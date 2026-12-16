@@ -43,9 +43,9 @@ export default function HomePage() {
         <Card title="Integrity status" description="Current implementation status">
           <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4">
             <div>
-              <p className="font-medium text-slate-200">Financial operations are not enabled</p>
+              <p className="font-medium text-slate-200">Financial operations are not enabled for real money</p>
               <p className="mt-1 text-sm leading-6 text-slate-400">
-                These dashboard figures are static sample data. No deposits, withdrawals or transfers can be performed in this delivery.
+                These dashboard figures are static sample data. Practice deposits, withdrawals and transfers in the separate local sandbox.
               </p>
             </div>
           </div>
