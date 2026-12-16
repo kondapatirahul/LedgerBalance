@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ReceiptPanel from './ReceiptPanel.jsx'
 import EntryTable from './EntryTable.jsx'
 import { filterEntries } from './entryFilters.js'
 import { paginate } from './pagination.js'
@@ -16,6 +17,6 @@ export default function EntryBrowser({ entries, accounts }) {
     <label>Type<select value={filters.kind} onChange={e=>update('kind',e.target.value)}><option value="">All types</option>{['deposit','withdrawal','transfer'].map(k=><option key={k}>{k}</option>)}</select></label>
     {['from','to'].map(key=><label key={key}>{key}<input type="date" value={filters[key]} onChange={e=>update(key,e.target.value)} /></label>)}
     <button onClick={()=>{setFilters(initial);setPage(1)}}>Clear filters</button></div>
-    {issue && <p role="alert">{issue}</p>}<p>{result.total} matching entries</p><EntryTable entries={result.rows} accounts={accounts}/>
+    {issue && <p role="alert">{issue}</p>}<p>{result.total} matching entries</p><EntryTable entries={result.rows} accounts={accounts}/><ReceiptPanel entries={entries} accounts={accounts} matches={result.rows}/>
     <div className="flex items-center gap-4"><button className="ledger-action" disabled={result.current===1} onClick={()=>setPage(result.current-1)}>Previous</button><span>Page {result.current} of {result.pages}</span><button className="ledger-action" disabled={result.current===result.pages} onClick={()=>setPage(result.current+1)}>Next</button></div></div>
 }
