@@ -1,0 +1,8 @@
+import { displayAmount } from './money.js'
+export default function EntryTable({ entries, accounts }) {
+  if (!entries.length) return <p className="text-slate-400">No matching entries.</p>
+  const names = new Map(accounts.map(account => [account.id, account.name]))
+  return <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{['Date', 'Account', 'Type', 'Note', 'Amount'].map(label => <th key={label} scope="col" className="p-3 text-slate-400">{label}</th>)}</tr></thead><tbody>
+    {entries.map(entry => <tr key={entry.id} className="border-t border-slate-800"><td className="p-3 whitespace-nowrap">{new Date(entry.at).toLocaleString('en-IN')}</td><td className="p-3">{names.get(entry.accountId) ?? 'Unknown'}</td><td className="p-3">{entry.kind}</td><td className="p-3 break-words">{entry.note || '—'}</td><td className={`p-3 whitespace-nowrap ${entry.delta > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{displayAmount(entry.delta)}</td></tr>)}
+  </tbody></table></div>
+}
