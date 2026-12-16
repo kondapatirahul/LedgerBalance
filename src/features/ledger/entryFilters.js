@@ -1,6 +1,7 @@
 import {amountRange} from './amountRange.js'
-import { utcDay } from './recordDates.js'
+import { utcDay, validateDay } from './recordDates.js'
 export function filterEntries(entries, accounts, { search = '', accountId = '', kind = '', from = '', to = '', min = '', max = '' } = {}) {
+  validateDay(from);validateDay(to)
   if (from && to && from > to) throw new Error('Start date must precede end date.')
   const {lower,upper}=amountRange(min,max)
   const names = new Map(accounts.map(a => [a.id, a.name]))
