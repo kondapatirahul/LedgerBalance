@@ -1,5 +1,6 @@
 import AccountsPage from '../features/ledger/AccountsPage.jsx'
 import TransactionsPage from '../features/ledger/TransactionsPage.jsx'
+import StatementsPage from '../features/ledger/StatementsPage.jsx'
 import AppLayout from './layout/AppLayout.jsx'
 import HomePage from '../features/home/HomePage.jsx'
 import PlaceholderPage from '../features/placeholder/PlaceholderPage.jsx'
@@ -16,7 +17,7 @@ export const appRoutes = [
       { path: '/', element: <HomePage /> },
       { path: '/accounts', element: <AccountsPage /> },
       { path: '/transactions', element: <TransactionsPage /> },
-      { path: '/statements', element: <PlaceholderPage title="Statements" description="Account statements and running balances will be added in a later delivery." /> },
+      { path: '/statements', element: <StatementsPage /> },
       { path: '/audit', element: <PlaceholderPage title="Audit activity" description="Read-only audit views will be added in a later delivery." /> },
     ],
   },
