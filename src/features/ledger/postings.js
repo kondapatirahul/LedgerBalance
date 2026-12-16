@@ -4,9 +4,9 @@ export function postMovement(state, { kind, accountId, targetId, amount, note = 
   if (!['deposit', 'withdrawal', 'transfer'].includes(kind)) throw new Error('Invalid movement type.')
   if (!Number.isSafeInteger(amount) || amount <= 0) throw new Error('Amount must be positive.')
   if (!id || state.events.some(event => event.id === id)) throw new Error('Duplicate movement identifier.')
-  if (!state.accounts.some(account => account.id === accountId)) throw new Error('Choose a source account.')
+  if (!state.accounts.some(account => account.id === accountId && !account.archived)) throw new Error('Choose a source account.')
   if (kind !== 'deposit' && accountBalance(state, accountId) < amount) throw new Error('Insufficient sandbox balance.')
-  if (kind === 'transfer' && (targetId === accountId || !state.accounts.some(account => account.id === targetId))) throw new Error('Choose a different destination account.')
+  if (kind === 'transfer' && (targetId === accountId || !state.accounts.some(account => account.id === targetId && !account.archived))) throw new Error('Choose a different destination account.')
   const delta = kind === 'deposit' ? amount : -amount
   addAmount(accountBalance(state, accountId), delta)
   const common = { movementId: id, at, kind, note: String(note).trim().slice(0, 160) }
