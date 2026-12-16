@@ -1,7 +1,8 @@
-import { utcDay } from './recordDates.js'
+import { utcDay, validateDay } from './recordDates.js'
 import { addAmount } from './money.js'
 export function buildStatement(state, accountId, from = '', to = '') {
   if (!state.accounts.some(account => account.id === accountId)) throw new Error('Choose an account.')
+  validateDay(from);validateDay(to)
   if (from && to && from > to) throw new Error('Start date must precede end date.')
   let opening = 0
   const entries = []
