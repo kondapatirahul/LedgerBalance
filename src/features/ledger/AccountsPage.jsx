@@ -12,6 +12,7 @@ import Card from '../../shared/components/Card.jsx'
 import { useLedger } from './useLedger.js'
 import { createAccount } from './accounts.js'
 import { displayAmount } from './money.js'
+import { Copy, Check } from 'lucide-react'
 export default function AccountsPage() {
   const { state, error, apply } = useLedger()
   const activity=activityIndex(state?.entries??[])
@@ -20,6 +21,19 @@ export default function AccountsPage() {
   const [filters,setFilters]=useState({search:'',type:'',status:'all'})
   const visible=accountDirectory(state?.accounts??[],filters)
   const [type, setType] = useState('bank')
+  const [copiedAccountId, setCopiedAccountId] = useState(null)
+  const [copyError, setCopyError] = useState('')
+
+  async function copyAccountName(account) {
+    try {
+      await navigator.clipboard.writeText(account.name)
+      setCopiedAccountId(account.id)
+      setCopyError('')
+    } catch {
+      setCopiedAccountId(null)
+      setCopyError('Unable to copy account name.')
+    }
+  }
   function submit(event) {
     event.preventDefault()
     if (apply(current => createAccount(current, { name, type }, crypto.randomUUID(), new Date().toISOString()))) setName('')
@@ -32,10 +46,10 @@ export default function AccountsPage() {
       <label>Account type<select value={type} onChange={e => setType(e.target.value)}><option value="bank">Bank</option><option value="cash">Cash</option><option value="savings">Savings</option></select></label>
       <button>Create account</button>
     </form></Card><Card title="Your sandbox accounts">
-      <AccountFilters filters={filters} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>
+      <AccountFilters filters={filters} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>{copyError && <p role="alert" className="text-sm text-rose-300">{copyError}</p>}
       <p>{visible.length} of {state.accounts.length} accounts</p>
       {!visible.length && <p>No matching accounts.</p>}
-      <div className="grid gap-4 sm:grid-cols-2">{visible.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><h3>{account.name}</h3><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(balances.get(account.id)??0)}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
+      <div className="grid gap-4 sm:grid-cols-2">{visible.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><div className="flex items-center gap-2"><h3>{account.name}</h3><button type="button" onClick={() => copyAccountName(account)} aria-label="Copy account name" title="Copy account name" className="rounded p-1 text-slate-400 hover:text-white">{copiedAccountId === account.id ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}</button>{copiedAccountId === account.id && <span role="status" className="text-xs text-emerald-400">Copied!</span>}</div><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(balances.get(account.id)??0)}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
     </Card><Card title="Account breakdown"><AccountBreakdown state={state}/></Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
   </div>
 }
