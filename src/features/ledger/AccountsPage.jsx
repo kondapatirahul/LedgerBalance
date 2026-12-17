@@ -1,4 +1,4 @@
-import AccountFilters from './AccountFilters.jsx'
+﻿import AccountFilters from './AccountFilters.jsx'
 import {accountDirectory} from './accountDirectory.js'
 import AccountActivity from './AccountActivity.jsx'
 import {activityIndex} from './activityIndex.js'
@@ -12,6 +12,7 @@ import Card from '../../shared/components/Card.jsx'
 import { useLedger } from './useLedger.js'
 import { createAccount } from './accounts.js'
 import { displayAmount } from './money.js'
+import { Landmark, Wallet, PiggyBank } from 'lucide-react'
 import { Copy, Check } from 'lucide-react'
 export default function AccountsPage() {
   const { state, error, apply } = useLedger()
@@ -49,7 +50,7 @@ export default function AccountsPage() {
       <AccountFilters filters={filters} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>{copyError && <p role="alert" className="text-sm text-rose-300">{copyError}</p>}
       <p>{visible.length} of {state.accounts.length} accounts</p>
       {!visible.length && <p>No matching accounts.</p>}
-      <div className="grid gap-4 sm:grid-cols-2">{visible.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><div className="flex items-center gap-2"><h3>{account.name}</h3><button type="button" onClick={() => copyAccountName(account)} aria-label="Copy account name" title="Copy account name" className="rounded p-1 text-slate-400 hover:text-white">{copiedAccountId === account.id ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}</button>{copiedAccountId === account.id && <span role="status" className="text-xs text-emerald-400">Copied!</span>}</div><p className="text-slate-400">{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(balances.get(account.id)??0)}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
+      <div className="grid gap-4 sm:grid-cols-2">{visible.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><div className="flex items-center gap-2"><h3>{account.name}</h3><button type="button" onClick={() => copyAccountName(account)} aria-label="Copy account name" title="Copy account name" className="rounded p-1 text-slate-400 hover:text-white">{copiedAccountId === account.id ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}</button>{copiedAccountId === account.id && <span role="status" className="text-xs text-emerald-400">Copied!</span>}</div><p className="text-slate-400 flex items-center gap-2">{account.type === 'bank' ? <Landmark size={16} aria-hidden="true" /> : account.type === 'cash' ? <Wallet size={16} aria-hidden="true" /> : <PiggyBank size={16} aria-hidden="true" />}{account.type}</p><p className="mt-3 text-xl font-semibold">{displayAmount(balances.get(account.id)??0)}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
     </Card><Card title="Account breakdown"><AccountBreakdown state={state}/></Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
   </div>
 }
