@@ -1,4 +1,4 @@
-import {entrySummary} from './entrySummary.js'
+﻿import {entrySummary} from './entrySummary.js'
 import {entriesCsv} from './entriesCsv.js'
 import {downloadCsv} from './csv.js'
 import {displayAmount} from './money.js'
@@ -15,6 +15,7 @@ export default function EntryBrowser({ entries, accounts }) {
   const [page,setPage]=useState(1)
   const [order,setOrder]=useState('recent')
   function update(key,value){setFilters(f=>({...f,[key]:value}));setPage(1)}
+  const activeFilterCount = Object.values(filters).filter(value => value !== '').length
   let issue='', filtered=[]
   try { filtered=filterEntries([...entries].reverse(),accounts,filters) } catch(e){issue=e.message}
   const sorted=sortEntries(filtered,order)
@@ -26,7 +27,7 @@ export default function EntryBrowser({ entries, accounts }) {
     <label>Type<select value={filters.kind} onChange={e=>update('kind',e.target.value)}><option value="">All types</option>{['deposit','withdrawal','transfer'].map(k=><option key={k}>{k}</option>)}</select></label>
     {['from','to'].map(key=><label key={key}>{key}<input type="date" value={filters[key]} onChange={e=>update(key,e.target.value)} /></label>)}
     {['min','max'].map(key=><label key={key}>{key==='min'?'Minimum amount (INR)':'Maximum amount (INR)'}<input inputMode="decimal" value={filters[key]} onChange={e=>update(key,e.target.value)}/></label>)}
-    <EntrySort value={order} onChange={value=>{setOrder(value);setPage(1)}}/><button onClick={()=>{setFilters(initial);setOrder('recent');setPage(1)}}>Clear filters</button></div>
-    {issue && <p role="alert">{issue}</p>}<p>{result.total} matching entries</p><p>Credits {displayAmount(summary.credits)} · Debits {displayAmount(summary.debits)} · Net {displayAmount(summary.net)}</p><button className="ledger-action" disabled={!!issue||!sorted.length} onClick={()=>downloadCsv(entriesCsv(sorted,accounts),'sandbox-transactions.csv')}>Export matching entries</button><EntryTable entries={result.rows} accounts={accounts}/><ReceiptPanel entries={entries} accounts={accounts} matches={result.rows}/>
+    <EntrySort value={order} onChange={value=>{setOrder(value);setPage(1)}}/><button onClick={()=>{setFilters(initial);setOrder('recent');setPage(1)}}>Clear filters ({activeFilterCount})</button></div>
+    {issue && <p role="alert">{issue}</p>}<p>{result.total} matching entries</p><p>Credits {displayAmount(summary.credits)} Â· Debits {displayAmount(summary.debits)} Â· Net {displayAmount(summary.net)}</p><button className="ledger-action" disabled={!!issue||!sorted.length} onClick={()=>downloadCsv(entriesCsv(sorted,accounts),'sandbox-transactions.csv')}>Export matching entries</button><EntryTable entries={result.rows} accounts={accounts}/><ReceiptPanel entries={entries} accounts={accounts} matches={result.rows}/>
     <div className="flex items-center gap-4"><button className="ledger-action" disabled={result.current===1} onClick={()=>setPage(result.current-1)}>Previous</button><span>Page {result.current} of {result.pages}</span><button className="ledger-action" disabled={result.current===result.pages} onClick={()=>setPage(result.current+1)}>Next</button></div></div>
 }
