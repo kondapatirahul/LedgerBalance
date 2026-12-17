@@ -1,4 +1,4 @@
-﻿import AccountFilters from './AccountFilters.jsx'
+import AccountFilters from './AccountFilters.jsx'
 import {accountDirectory} from './accountDirectory.js'
 import AccountActivity from './AccountActivity.jsx'
 import {activityIndex} from './activityIndex.js'
@@ -6,7 +6,7 @@ import {balanceIndex} from './balanceIndex.js'
 import AccountBreakdown from './AccountBreakdown.jsx'
 import BackupPanel from './BackupPanel.jsx'
 import AccountActions from './AccountActions.jsx'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PageHeader from '../../shared/components/PageHeader.jsx'
 import Card from '../../shared/components/Card.jsx'
 import { useLedger } from './useLedger.js'
@@ -46,6 +46,15 @@ export default function AccountsPage() {
   const [copyError, setCopyError] = useState('')
   const [balancesVisible, setBalancesVisible] = useState(true)
 
+  useEffect(() => {
+    if (copiedAccountId === null) return
+
+    const timeoutId = window.setTimeout(() => {
+      setCopiedAccountId(null)
+    }, 2000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [copiedAccountId])
   async function copyAccountName(account) {
     try {
       await navigator.clipboard.writeText(account.name)
