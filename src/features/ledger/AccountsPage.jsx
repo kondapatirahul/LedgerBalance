@@ -52,7 +52,7 @@ export default function AccountsPage() {
       <label>Account type<select value={type} onChange={e => setType(e.target.value)}><option value="bank">Bank</option><option value="cash">Cash</option><option value="savings">Savings</option></select></label>
       <button>Create account</button>
     </form></Card><Card title="Your sandbox accounts">
-      <AccountFilters filters={filters} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>{copyError && <p role="alert" className="text-sm text-rose-300">{copyError}</p>}
+      <AccountFilters filters={filters} counts={accountTypeCounts} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>{copyError && <p role="alert" className="text-sm text-rose-300">{copyError}</p>}
       <div className="flex items-center justify-between gap-3"><p>{visible.length} of {state.accounts.length} accounts</p><button type="button" onClick={() => setBalancesVisible(value => !value)} aria-label={balancesVisible ? "Hide account balances" : "Show account balances"} className="flex items-center gap-2 rounded p-2 text-sm text-slate-400 hover:text-white">{balancesVisible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}{balancesVisible ? "Hide balances" : "Show balances"}</button></div>
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-lg border border-slate-700 p-3"><p className="text-sm text-slate-400">Bank</p><p className="text-xl font-semibold">{accountTypeCounts.bank}</p></div>
