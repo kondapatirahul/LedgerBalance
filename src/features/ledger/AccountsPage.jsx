@@ -21,6 +21,10 @@ export default function AccountsPage() {
   const [name, setName] = useState('')
   const [filters,setFilters]=useState({search:'',type:'',status:'all'})
   const visible=accountDirectory(state?.accounts??[],filters)
+  const accountTypeCounts = (state?.accounts ?? []).reduce((counts, account) => {
+    counts[account.type] = (counts[account.type] ?? 0) + 1
+    return counts
+  }, { bank: 0, cash: 0, savings: 0 })
   const [type, setType] = useState('bank')
   const [copiedAccountId, setCopiedAccountId] = useState(null)
   const [copyError, setCopyError] = useState('')
@@ -50,6 +54,11 @@ export default function AccountsPage() {
     </form></Card><Card title="Your sandbox accounts">
       <AccountFilters filters={filters} update={(key,value)=>setFilters(f=>({...f,[key]:value}))}/>{copyError && <p role="alert" className="text-sm text-rose-300">{copyError}</p>}
       <div className="flex items-center justify-between gap-3"><p>{visible.length} of {state.accounts.length} accounts</p><button type="button" onClick={() => setBalancesVisible(value => !value)} aria-label={balancesVisible ? "Hide account balances" : "Show account balances"} className="flex items-center gap-2 rounded p-2 text-sm text-slate-400 hover:text-white">{balancesVisible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}{balancesVisible ? "Hide balances" : "Show balances"}</button></div>
+      <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-lg border border-slate-700 p-3"><p className="text-sm text-slate-400">Bank</p><p className="text-xl font-semibold">{accountTypeCounts.bank}</p></div>
+        <div className="rounded-lg border border-slate-700 p-3"><p className="text-sm text-slate-400">Cash</p><p className="text-xl font-semibold">{accountTypeCounts.cash}</p></div>
+        <div className="rounded-lg border border-slate-700 p-3"><p className="text-sm text-slate-400">Savings</p><p className="text-xl font-semibold">{accountTypeCounts.savings}</p></div>
+      </div>
       {!visible.length && <p>No matching accounts.</p>}
       <div className="grid gap-4 sm:grid-cols-2">{visible.map(account => <article key={account.id} className="rounded-xl border border-slate-700 p-4"><div className="flex items-center gap-2"><h3>{account.name}</h3><button type="button" onClick={() => copyAccountName(account)} aria-label="Copy account name" title="Copy account name" className="rounded p-1 text-slate-400 hover:text-white">{copiedAccountId === account.id ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}</button>{copiedAccountId === account.id && <span role="status" className="text-xs text-emerald-400">Copied!</span>}</div><p className="text-slate-400 flex items-center gap-2">{account.type === 'bank' ? <Landmark size={16} aria-hidden="true" /> : account.type === 'cash' ? <Wallet size={16} aria-hidden="true" /> : <PiggyBank size={16} aria-hidden="true" />}{account.type}</p><p className="mt-3 text-xl font-semibold">{balancesVisible ? displayAmount(balances.get(account.id)??0) : "₹ ••••••"}</p><AccountActivity activity={activity.get(account.id)}/><AccountActions account={account} apply={apply} /></article>)}</div>
     </Card><Card title="Account breakdown"><AccountBreakdown state={state}/></Card><Card title="Workspace backup"><BackupPanel state={state} apply={apply} /></Card></>}
