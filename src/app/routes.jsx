@@ -1,3 +1,4 @@
+import ReconciliationPage from '../features/reconciliation/ReconciliationPage.jsx'
 import AccountsPage from '../features/ledger/AccountsPage.jsx'
 import TransactionsPage from '../features/ledger/TransactionsPage.jsx'
 import StatementsPage from '../features/ledger/StatementsPage.jsx'
@@ -18,6 +19,7 @@ export const appRoutes = [
       { path: '/accounts', element: <AccountsPage /> },
       { path: '/transactions', element: <TransactionsPage /> },
       { path: '/statements', element: <StatementsPage /> },
+      { path: '/reconciliation', element: <ReconciliationPage /> },
       { path: '/audit', element: <AuditPage /> },
     ],
   },
